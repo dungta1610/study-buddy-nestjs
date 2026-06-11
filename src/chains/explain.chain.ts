@@ -1,13 +1,13 @@
 import { BaseChatModel } from '@langchain/core/language_models/chat_models';
 import { BaseMessage } from '@langchain/core/messages';
-import { RunnablePassthrough, RunnableSequence } from '@langchain/core/runnables';
-import { EXPLAIN_PROMPT } from '../prompts/templates';
-import { SimpleMemory } from "../memory/session.memory";
 import { StringOutputParser } from '@langchain/core/output_parsers';
+import { RunnablePassthrough, RunnableSequence } from '@langchain/core/runnables';
+import { SimpleMemory } from "../memory/session.memory";
+import { EXPLAIN_PROMPT } from '../prompts/templates';
 
 export function getExplainChain(llm: BaseChatModel, memory: SimpleMemory) {
-    const loadMemory = (_: unknown): { history: BaseMessage[] } => {
-        return memory.loadMemeoryVariables();
+    const loadMemory = (_: unknown): BaseMessage[] => {
+        return memory.loadMemeoryVariables().history;
     }
 
     const chain = RunnableSequence.from([

@@ -14,7 +14,7 @@ export class SimpleMemory {
 
     saveContext(input: string, output: string): void {
         this.messages.push(new HumanMessage(input));
-        this.messages.push(new HumanMessage(output));
+        this.messages.push(new AIMessage(output));
     }
 
     getMessage(): BaseMessage[] {

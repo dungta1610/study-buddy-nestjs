@@ -25,7 +25,7 @@ export const QUIZ_PROMPT = ChatPromptTemplate.fromMessages([
     'human',
     'Tạo 3 câu hỏi trắc nghiệm về chủ đề: {topic}\n\n' +
       'Schema JSON cần trả về:\n' +
-      '{"questions": [{"question": "...", "options": ["A. ...", "B. ...", "C. ...", "D. ..."], "answer": "A"}]}',
+      '{{"questions": [{{"question": "...", "options": ["A. ...", "B. ...", "C. ...", "D. ..."], "answer": "A"}}]}}',
   ],
 ]);
 
